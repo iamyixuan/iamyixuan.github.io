@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+const research = (await getCollection("research")).sort((a, b) => a.data.order - b.data.order);
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Research & Work — Yixuan Sun" description="Research directions and selected work by Yixuan Sun." activePath="/research/">
+  <section class="page-hero"><p class="eyebrow">Research & work</p><h1>Methods for scientific systems that matter.</h1><p>Current directions span structured generative models, physical learning, and robust control.</p></section>
+  <section class="research-list">{research.map((item) => <article><h2>{item.data.title}</h2><p>{item.data.summary}</p></article>)}</section>
+  <section class="section"><p class="eyebrow">Projects</p><div class="project-grid">{work.map((item) => <ProjectCard {...item.data} />)}</div></section>
+</BaseLayout>

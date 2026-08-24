@@ -1,0 +1,10 @@
+---
+interface Props { title: string; summary: string; index: number; }
+const { title, summary, index } = Astro.props;
+---
+
+<article class="focus-card">
+  <span>0{index}</span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+</article>

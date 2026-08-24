@@ -1,0 +1,15 @@
+---
+interface Props { title: string; summary: string; status: string; codeUrl?: string; paperUrl?: string; demoUrl?: string; }
+const { title, summary, status, codeUrl, paperUrl, demoUrl } = Astro.props;
+---
+
+<article class="project-card">
+  <p class="eyebrow">{status}</p>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  <div class="project-links">
+    {codeUrl && <a href={codeUrl} target="_blank" rel="noreferrer">Code ↗</a>}
+    {paperUrl && <a href={paperUrl} target="_blank" rel="noreferrer">Paper ↗</a>}
+    {demoUrl && <a href={demoUrl} target="_blank" rel="noreferrer">Demo ↗</a>}
+  </div>
+</article>

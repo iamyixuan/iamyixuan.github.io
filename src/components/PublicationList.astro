@@ -1,0 +1,15 @@
+---
+import { groupPublicationsByYear, publications } from "../data/publications";
+const groups = groupPublicationsByYear(publications);
+---
+
+<div class="publication-list">
+  {[...groups.entries()].map(([year, entries]) => (
+    <section class="publication-year">
+      <h2>{year}</h2>
+      <ol>
+        {entries.map((publication) => <li><strong>{publication.title}</strong><span>{publication.authors}</span>{publication.venue && <span>{publication.venue}</span>}</li>)}
+      </ol>
+    </section>
+  ))}
+</div>

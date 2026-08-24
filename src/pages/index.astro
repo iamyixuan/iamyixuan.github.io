@@ -1,10 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FocusArea from "../components/FocusArea.astro";
+import ProfileLinks from "../components/ProfileLinks.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { getCollection } from "astro:content";
+import { profile } from "../data/profile";
+import { publications } from "../data/publications";
+const work = (await getCollection("work")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title="Yixuan Sun — Researcher and builder" description="Research in scientific machine learning." activePath="/">
   <section class="hero">
-    <p>Researcher and builder</p>
+    <p class="eyebrow">Researcher and builder</p>
     <h1>Learning, dynamics, and scientific impact.</h1>
+    <p class="hero-copy">{profile.summary}</p>
+    <ProfileLinks />
   </section>
+  <section class="section"><p class="eyebrow">Current focus</p><div class="focus-grid">{profile.focusAreas.map((area, index) => <FocusArea {...area} index={index + 1} />)}</div></section>
+  <section class="section split-heading"><div><p class="eyebrow">Selected work</p><h2>Open-source work in progress.</h2></div><a href="/research/">All research & work →</a></section>
+  <div class="project-grid">{work.map((item) => <ProjectCard {...item.data} />)}</div>
+  <section class="section split-heading"><div><p class="eyebrow">Publications</p><h2>Research across learning and scientific systems.</h2></div><a href="/publications/">All 32 publications →</a></section>
+  <ol class="selected-publications">{publications.slice(0, 3).map((item) => <li><strong>{item.title}</strong><span>{item.authors} · {item.year}</span></li>)}</ol>
 </BaseLayout>

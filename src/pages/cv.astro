@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+const entries = (await getCollection("cv")).sort((a, b) => a.data.order - b.data.order);
+const sections = ["experience", "education"] as const;
+---
+<BaseLayout title="CV — Yixuan Sun" description="Curriculum vitae for Yixuan Sun." activePath="/cv/">
+  <section class="page-hero cv-intro"><div><p class="eyebrow">Curriculum vitae</p><h1>Experience, education, and technical work.</h1></div><a class="button" href="/assets/cv/Sun.Yixuan.pdf" download>Download CV (PDF)</a></section>
+  {sections.map((section) => <section class="cv-section"><h2>{section}</h2><ol>{entries.filter((entry) => entry.data.section === section).map((entry) => <li><div><h3>{entry.data.title}</h3><p>{entry.data.organization}</p></div><p class="date">{entry.data.start} — {entry.data.end}</p><div class="cv-description" set:html={entry.body} /></li>)}</ol></section>)}
+</BaseLayout>
