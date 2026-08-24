@@ -1,0 +1,37 @@
+---
+import "../styles/global.css";
+import { getNavigation } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  activePath: string;
+}
+
+const { title, description, activePath } = Astro.props;
+const navigation = getNavigation(activePath);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/">YS <span>research systems</span></a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          {navigation.map((item) => (
+            <li><a href={item.href} aria-current={item.current ? "page" : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer><p>Yixuan Sun · Researcher and builder</p></footer>
+  </body>
+</html>
