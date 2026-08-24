@@ -139,9 +139,11 @@ const research = defineCollection({
 
 Use analogous explicit schemas for work (`title`, `summary`, `status`, `order`, optional `codeUrl`, `paperUrl`, `demoUrl`) and CV (`section`, `title`, `organization`, `start`, optional `end`, and `order`).
 
-- [ ] **Step 3: Add the approved profile and research content**
+- [ ] **Step 3: Add the approved profile, research, and CV content**
 
 Set the profile role to “Postdoctoral Appointee, Argonne National Laboratory.” Add the approved focus areas verbatim and use the existing GitHub username `iamyixuan`, LinkedIn username `yixuan-sun-b62251139`, Scholar ID `1qUGa94AAAAJ`, and ORCID `0000-0003-1109-3380` to form profile links.
+
+Extract each web-CV timeline entry from `public/assets/cv/Sun.Yixuan.pdf`; do not reuse `_data/cv.yml`, which contains template filler and inaccurate historical entries. Omit date of birth and any other unnecessary personal data. Store only confirmed education, appointments, open-source work, honors, and skills in the CV collection.
 
 - [ ] **Step 4: Run the build with valid content**
 
