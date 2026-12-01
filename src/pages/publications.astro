@@ -1,8 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PublicationList from "../components/PublicationList.astro";
+import { publications } from "../data/publications";
 ---
-<BaseLayout title="Publications — Yixuan Sun" description="Complete publication record for Yixuan Sun." activePath="/publications/">
-  <section class="page-hero"><p class="eyebrow">Publications</p><h1>Complete research record.</h1><p>32 publications imported from <a href="https://scholar.google.com/citations?user=1qUGa94AAAAJ" target="_blank" rel="noreferrer">Google Scholar ↗</a>.</p></section>
+<BaseLayout title="Publications — Yixuan Sun" description="Publications by Yixuan Sun." activePath="/publications/">
+  <section class="title-block">
+    <h1>Publications</h1>
+    <p class="meta">{publications.length} papers. Also on <a href="https://scholar.google.com/citations?user=1qUGa94AAAAJ" target="_blank" rel="noreferrer">Google Scholar</a>.</p>
+    <div class="lead-rule"></div>
+  </section>
   <PublicationList />
 </BaseLayout>

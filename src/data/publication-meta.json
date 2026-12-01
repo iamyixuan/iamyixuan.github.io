@@ -1,0 +1,150 @@
+{
+ "samaddar2025spatiotemporal": {
+  "venue": "MLST 2025",
+  "category": "journal"
+ },
+ "sun2025matrix": {
+  "venue": "ACM TAIS 2026",
+  "category": "journal"
+ },
+ "liang2025chance": {
+  "venue": "NeurIPS 2026",
+  "category": "conference"
+ },
+ "sun2025ensemblesneuralsurrogatesparametric": {
+  "venue": "TCCML @ NeurIPS 2025",
+  "category": "workshop"
+ },
+ "zhao2025generalizableimplicitneuralrepresentations": {
+  "venue": "arXiv 2025",
+  "category": "preprint"
+ },
+ "samaddar2025efficientflowmatchingusing": {
+  "venue": "AISTATS 2026",
+  "category": "conference"
+ },
+ "SUN2024112312": {
+  "venue": "Knowl.-Based Syst. 2024",
+  "category": "journal"
+ },
+ "sun2024predicting": {
+  "venue": "J. Compos. Sci. 2024",
+  "category": "journal"
+ },
+ "sun2024parametric": {
+  "venue": "PASC 2024",
+  "category": "conference"
+ },
+ "sun2024streamlining": {
+  "venue": "Mathematics 2024",
+  "category": "journal"
+ },
+ "sun2023introduction": {
+  "venue": "Book chapter 2023",
+  "category": "journal"
+ },
+ "sun2023surrogate": {
+  "venue": "TCCML @ NeurIPS 2023",
+  "category": "workshop"
+ },
+ "egele2023parallelmultiobjectivehyperparameteroptimization": {
+  "venue": "arXiv 2023",
+  "category": "preprint"
+ },
+ "guo2023fast": {
+  "venue": "npj Comput. Mater. 2023",
+  "category": "journal"
+ },
+ "sun2023deepgraphonet": {
+  "venue": "IEEE Syst. J. 2023",
+  "category": "journal"
+ },
+ "diecast": {
+  "venue": "Die Casting Congress 2019",
+  "category": "conference"
+ },
+ "excavator": {
+  "venue": "SICFP 2019",
+  "category": "conference"
+ },
+ "sun2018local": {
+  "venue": "ICMLA 2018",
+  "category": "conference"
+ },
+ "sun2018deep": {
+  "venue": "PhD thesis 2018",
+  "category": "preprint"
+ },
+ "huang2019probabilistic": {
+  "venue": "IEEE Sens. J. 2019",
+  "category": "journal"
+ },
+ "yang2019infrared": {
+  "venue": "IEEE Access 2019",
+  "category": "journal"
+ },
+ "yang2020effective": {
+  "venue": "AEMCSE 2020",
+  "category": "conference"
+ },
+ "yang2020wavelet": {
+  "venue": "arXiv 2020",
+  "category": "preprint"
+ },
+ "han2021machine": {
+  "venue": "ES Mater. Manuf. 2021",
+  "category": "journal"
+ },
+ "sun2022data": {
+  "venue": "Accid. Anal. Prev. 2022",
+  "category": "journal"
+ },
+ "chakraborty2022vapor": {
+  "venue": "J. Comput. Appl. Math. 2022",
+  "category": "journal"
+ },
+ "sun2022battery": {
+  "venue": "Sci. Rep. 2022",
+  "category": "journal"
+ },
+ "han2023artificial": {
+  "venue": "Adv. Electron. Mater. 2023",
+  "category": "journal"
+ },
+ "egele2023one": {
+  "venue": "ESANN 2023",
+  "category": "conference"
+ },
+ "shaw2026lattice": {
+  "venue": "RPS @ NeurIPS 2026",
+  "category": "workshop"
+ },
+ "sun2026walrusflow": {
+  "venue": "FMTS @ NeurIPS 2026",
+  "category": "workshop"
+ },
+ "madhuj2026decomposition": {
+  "venue": "ReALM-GEN @ ICLR 2026",
+  "category": "workshop"
+ },
+ "sun2026composing": {
+  "venue": "AAAI 2027",
+  "category": "conference"
+ },
+ "loiodice2026grain": {
+  "venue": "npj Comput. Mater. 2026",
+  "category": "journal"
+ },
+ "egbe2026saltwater": {
+  "venue": "Geodata and AI 2026",
+  "category": "journal"
+ },
+ "egbe2024seawater": {
+  "venue": "Geotech. Frontiers 2025",
+  "category": "conference"
+ },
+ "narayanan2024adjoints": {
+  "venue": "AGU Ocean Sci. 2024",
+  "category": "conference"
+ }
+}

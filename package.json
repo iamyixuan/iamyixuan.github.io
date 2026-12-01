@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "latest",
+    "@fontsource-variable/open-sans": "^5.3.0",
     "astro": "latest",
     "bibtex-parse-js": "latest",
     "zod": "latest"

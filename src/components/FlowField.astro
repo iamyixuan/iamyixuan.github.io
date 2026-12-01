@@ -1,0 +1,61 @@
+---
+// Particles descending a multi-well energy landscape with a little noise:
+// a picture of sampling from an energy-based model. Decorative only.
+---
+<canvas id="flow" aria-hidden="true"></canvas>
+<script>
+  const cv = document.getElementById("flow") as HTMLCanvasElement;
+  const ctx = cv.getContext("2d")!;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const css = getComputedStyle(document.documentElement);
+  const plum = css.getPropertyValue("--plum").trim(), peach = css.getPropertyValue("--peach").trim();
+  // Wells in unit coordinates: x, y, depth, width.
+  const wells = [[.62, .3, 1, .13], [.82, .62, .9, .11], [.5, .72, .8, .12], [.93, .22, .6, .09]];
+  const grad = (x: number, y: number) => {
+    let gx = 0, gy = 0;
+    for (const [wx, wy, d, w] of wells) {
+      const dx = x - wx, dy = y - wy, e = d * Math.exp(-(dx * dx + dy * dy) / (2 * w * w));
+      gx += (e * dx) / (w * w); gy += (e * dy) / (w * w);
+    }
+    return [gx, gy];
+  };
+  const energy = (x: number, y: number) => wells.reduce((s, [wx, wy, d, w]) => s - d * Math.exp(-((x - wx) ** 2 + (y - wy) ** 2) / (2 * w * w)), 0);
+
+  let W = 0, H = 0, bg: HTMLCanvasElement, P: { x: number; y: number; age: number }[] = [];
+  const spawn = () => ({ x: Math.random() * 1.1, y: Math.random(), age: 0 });
+  const rendered = () => {
+    const r = devicePixelRatio || 1;
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+    // Contour lines of the energy, drawn once to an offscreen canvas.
+    bg = document.createElement("canvas"); bg.width = W; bg.height = H;
+    const b = bg.getContext("2d")!, img = b.createImageData(W, H), lines = 14;
+    for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+      const u = -energy(i / W, j / H) * lines, f = Math.abs(u - Math.round(u)), k = (j * W + i) * 4;
+      if (f < 0.045 && u > 0.4) { img.data[k] = 47; img.data[k + 1] = 62; img.data[k + 2] = 88; img.data[k + 3] = 60; }
+    }
+    b.putImageData(img, 0, 0);
+    P = Array.from({ length: Math.round((W * H) / 2600) }, spawn);
+  };
+  const step = (n: number) => {
+    for (const p of P) {
+      for (let s = 0; s < n; s++) {
+        const [gx, gy] = grad(p.x, p.y);
+        p.x -= gx * 0.0009 + (Math.random() - 0.5) * 0.003; p.y -= gy * 0.0009 * (W / H) + (Math.random() - 0.5) * 0.003;
+        p.age++;
+      }
+      if (p.age > 700 || p.x < -0.05 || p.x > 1.15 || p.y < -0.05 || p.y > 1.05) Object.assign(p, spawn());
+    }
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(bg, 0, 0);
+    for (const p of P) {
+      ctx.fillStyle = p.age > 350 ? peach : plum; ctx.globalAlpha = Math.min(1, p.age / 60) * 0.85;
+      ctx.beginPath(); ctx.arc(p.x * W, p.y * H, 2, 0, 6.3); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  };
+  const loop = () => { step(1); draw(); requestAnimationFrame(loop); };
+  rendered();
+  if (still) { step(500); draw(); } else loop();
+  addEventListener("resize", () => { rendered(); if (still) { step(500); draw(); } });
+</script>

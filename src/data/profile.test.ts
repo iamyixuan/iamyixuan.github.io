@@ -8,6 +8,7 @@ describe("profile", () => {
       "Generative modeling",
       "Physics-informed learning"
     ]);
+    expect(profile.role).toBe("Assistant Computational Scientist");
     expect(profile.links).toHaveLength(4);
   });
 });

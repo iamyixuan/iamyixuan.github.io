@@ -2,6 +2,6 @@
 import { profile } from "../data/profile";
 ---
 
-<ul class="profile-links" aria-label="Profile links">
-  {profile.links.map((link) => <li><a href={link.href} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a></li>)}
+<ul class="links" aria-label="Profile links">
+  {profile.links.map((link) => <li><a href={link.href} target="_blank" rel="noreferrer">{link.label}</a></li>)}
 </ul>

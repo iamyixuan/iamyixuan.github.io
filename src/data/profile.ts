@@ -1,6 +1,7 @@
 export const profile = {
   name: "Yixuan Sun",
-  role: "Postdoctoral Appointee, Argonne National Laboratory",
+  role: "Assistant Computational Scientist",
+  organization: "Argonne National Laboratory",
   summary: "I develop machine learning methods for scientific systems, with an emphasis on learning dynamics, respecting physical structure, and making models useful in the real world.",
   focusAreas: [
     { title: "Energy-based models", summary: "Learning expressive energy landscapes for structured scientific data and dynamical systems." },

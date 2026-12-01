@@ -1,4 +1,5 @@
 ---
+import "@fontsource-variable/open-sans";
 import "../styles/global.css";
 import { getNavigation } from "../lib/site";
 
@@ -21,8 +22,8 @@ const navigation = getNavigation(activePath);
     <title>{title}</title>
   </head>
   <body>
-    <header class="site-header">
-      <a class="wordmark" href="/">YS <span>research systems</span></a>
+    <div class="site-header-wrap"><header class="site-header">
+      <a class="wordmark" href="/">Yixuan Sun</a>
       <nav aria-label="Primary navigation">
         <ul>
           {navigation.map((item) => (
@@ -30,8 +31,8 @@ const navigation = getNavigation(activePath);
           ))}
         </ul>
       </nav>
-    </header>
+    </header></div>
     <main><slot /></main>
-    <footer><p>Yixuan Sun · Researcher and builder</p></footer>
+    <footer><p>Yixuan Sun, Argonne National Laboratory</p></footer>
   </body>
 </html>

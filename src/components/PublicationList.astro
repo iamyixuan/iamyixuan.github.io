@@ -1,15 +1,13 @@
 ---
-import { groupPublicationsByYear, publications } from "../data/publications";
-const groups = groupPublicationsByYear(publications);
+import { groupByCategory, categoryHeadings, publications, type Publication } from "../data/publications";
+interface Props { items?: Publication[]; }
+const { items = publications } = Astro.props;
+const groups = groupByCategory(items);
 ---
 
-<div class="publication-list">
-  {[...groups.entries()].map(([year, entries]) => (
-    <section class="publication-year">
-      <h2>{year}</h2>
-      <ol>
-        {entries.map((publication) => <li><strong>{publication.title}</strong><span>{publication.authors}</span>{publication.venue && <span>{publication.venue}</span>}</li>)}
-      </ol>
-    </section>
-  ))}
-</div>
+{groups.map(([category, list]) => (
+  <section class="section">
+    <h2>{categoryHeadings[category]}</h2>
+    <ol class="entries">{list.map((p) => <li class="entry"><span class="gutter">{p.venueTag}</span><div><p class="entry-title">{p.href ? <a href={p.href} target="_blank" rel="noreferrer">{p.title}</a> : p.title}</p><p class="authors" set:html={p.authors.map((a) => a === "Y. Sun" ? "<b>Y. Sun</b>" : a).join(", ")} /></div></li>)}</ol>
+  </section>
+))}
