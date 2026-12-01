@@ -2,6 +2,7 @@
 import "@fontsource-variable/open-sans";
 import "../styles/global.css";
 import { getNavigation } from "../lib/site";
+import { profile } from "../data/profile";
 
 interface Props {
   title: string;
@@ -11,6 +12,18 @@ interface Props {
 
 const { title, description, activePath } = Astro.props;
 const navigation = getNavigation(activePath);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL("/assets/images/profile_pic.jpeg", Astro.site).href;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  worksFor: { "@type": "Organization", name: profile.organization },
+  url: Astro.site!.href,
+  image,
+  sameAs: profile.links.map((l) => l.href)
+};
 ---
 
 <!doctype html>
@@ -20,6 +33,14 @@ const navigation = getNavigation(activePath);
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+    {activePath === "/" && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
     <div class="site-header-wrap"><header class="site-header">
