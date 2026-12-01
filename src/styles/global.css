@@ -117,3 +117,9 @@ h2 { font-size: 1.7rem; border-bottom: 0; padding-bottom: 0; letter-spacing: -.0
   .hero-inner { grid-template-columns: 1fr; }
   .portrait { order: -1; width: 8rem; height: 8rem; }
 }
+
+h2 { line-height: 1.25; }
+@media (max-width: 640px) {
+  nav a { padding: .35rem .55rem; font-size: .85rem; }
+  nav ul { gap: 0; }
+}
